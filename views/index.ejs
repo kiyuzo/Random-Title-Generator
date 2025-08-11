@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Anime Generator</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎌 Random Anime Generator</h1>
+            <p>Discover your next favorite anime with a single click!</p>
+        </div>
+
+        <div class="anime-card">
+            <div class="anime-image">
+                <img src="<%= image %>" alt="<%= title %>" onerror="this.src='https://via.placeholder.com/300x400/667eea/ffffff?text=No+Image'">
+            </div>
+            
+            <div class="anime-info">
+                <h2 class="anime-title"><%= title %></h2>
+                
+                <div class="anime-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">Episodes</div>
+                        <div class="stat-value"><%= episodes || 'Unknown' %></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Status</div>
+                        <div class="stat-value"><%= status || 'Unknown' %></div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Year</div>
+                        <div class="stat-value"><%= year %></div>
+                    </div>
+                    <div class="stat-item score">
+                        <div class="stat-label">Score</div>
+                        <div class="stat-value"><%= score ? score + '/10' : 'N/A' %></div>
+                    </div>
+                </div>
+
+                <% if (genres && genres.length > 0) { %>
+                <div class="genres">
+                    <h3>Genres</h3>
+                    <div class="genre-tags">
+                        <% genres.forEach(function(genre) { %>
+                            <span class="genre-tag"><%= genre.name %></span>
+                        <% }); %>
+                    </div>
+                </div>
+                <% } %>
+            </div>
+        </div>
+
+        <% if (synopsis && synopsis !== 'No synopsis available') { %>
+        <div class="synopsis">
+            <h3>Synopsis</h3>
+            <p><%= synopsis.substring(0, 500) %><%= synopsis.length > 500 ? '...' : '' %></p>
+        </div>
+        <% } %>
+
+        <a href="/" class="generate-btn">🎲 Generate Another Anime</a>
+    </div>
+</body>
+</html>
